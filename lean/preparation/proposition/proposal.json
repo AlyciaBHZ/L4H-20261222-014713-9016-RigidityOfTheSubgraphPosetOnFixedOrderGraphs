@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n\\geq 5$",
+      "id": "order",
+      "lean_fragment": "5 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a subgraph of",
+      "id": "subgraph",
+      "lean_fragment": "G.Adj u v → H.Adj (e u) (e v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "poset structure",
+      "id": "poset",
+      "lean_fragment": "spansInside G H ↔ spansInside (f G) (f H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all isomorphism classes",
+      "id": "onto",
+      "lean_fragment": "∀ H : SimpleGraph (Fin n), ∃ G, Nonempty ((f G).Iso H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no nontrivial automorphisms",
+      "id": "fixed",
+      "lean_fragment": "∀ G, Nonempty ((f G).Iso G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99d2c113a74ecbafe923f62a494da41939fbfb51",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether subgraph comparisons alone distinguish every unlabeled graph of a given order. The author also asks for an approach independent of set edge reconstruction.",
+      "credit": "Wade Hann-Caruthers asked this on MathOverflow in December 2013.",
+      "motivation": "Can two different graphs exchange places while all subgraph comparisons in the entire poset stay true in both directions?",
+      "statement": "For every integer $n\\ge 5$, must every order automorphism of $\\mathcal P_n$ fix every graph isomorphism class?",
+      "title": "Is the subgraph poset on graphs of a fixed order rigid?"
+    },
+    "zh": {
+      "contribution": "只看哪些图可以通过删边得到，能否区分同一顶点数的所有无标号图？作者还希望找到不依赖集合版删边重构的方法。",
+      "credit": "Wade Hann-Caruthers 于 2013 年 12 月在 MathOverflow 提出此问。",
+      "motivation": "如果保留所有子图关系，能否把某一类图换成另一类图？",
+      "statement": "对每个整数 $n\\ge 5$，$\\mathcal P_n$ 的每个序自同构是否都固定所有图的同构类？",
+      "title": "固定顶点数的图按子图关系排序后，是否只有恒等自同构？"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs",
+  "review_scope": {
+    "boundary_cases": "The first order in the question is five. The empty graph and the complete graph are respectively the least and greatest classes.",
+    "correspondence": {
+      "conclusion": "Every representative is sent to an isomorphic graph.",
+      "correspondence": "Containment uses a vertex bijection preserving edges in one direction. Mutual containment is isomorphism since the two finite edge sets must have the same size. Preservation and reflection therefore induce an injective order map on classes, and the image condition makes it surjective. Conversely any automorphism lifts by choosing representatives. The conclusion says exactly that the induced map fixes every class.",
+      "definitions": "The elements of $\\mathcal P_n$ are the isomorphism classes of simple undirected graphs with $n$ vertices. One class lies below another when some bijection of the vertex sets carries every edge of the first graph to an edge of the second. An order automorphism is a bijection that preserves and reflects this order.",
+      "hypotheses": "All integers at least five and all finite simple undirected graphs of the indicated order, including disconnected graphs and isolated vertices.",
+      "reviewer": "site-review-WRAX-aJKA2j-SqC-EN7Vf9RCveSN4NCtmkRdrokg1_w",
+      "scope": "The first order in the question is five. The empty graph and the complete graph are respectively the least and greatest classes.",
+      "source_statement": "For every integer $n\\ge 5$, must every order automorphism of $\\mathcal P_n$ fix every graph isomorphism class?"
+    },
+    "dependencies": "Simple graphs on a finite vertex set, permutations, graph isomorphisms and subgraph containment.",
+    "domains": "All integers at least five and all finite simple undirected graphs of the indicated order, including disconnected graphs and isolated vertices.",
+    "nonvacuity": "The identity is an order automorphism for each admissible size. The complete and empty graph give distinct classes.",
+    "preparer": "site-publication-99d2c113a74ecbafe923f62a494da41939fbfb51",
+    "reviewer": "site-review-WRAX-aJKA2j-SqC-EN7Vf9RCveSN4NCtmkRdrokg1_w",
+    "source_sha256": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8",
+    "target_digest": "ade8752cf793fa3f7aae80bf3ae171c824afa817a89e01216e5d48c814458933"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wade Hann-Caruthers"
+    ],
+    "locator": "MathOverflow question 153208, first revision, opening paragraph and displayed question",
+    "path": "README.md",
+    "prior_credit": "Wade Hann-Caruthers asked this on MathOverflow in December 2013.",
+    "revision": "99d2c113a74ecbafe923f62a494da41939fbfb51",
+    "sha256": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8"
+  },
+  "source_digest": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8",
+  "sources": {
+    "README.md": {
+      "sha256": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Maps\n\ndef spansInside {n : ℕ} (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ e : Fin n ≃ Fin n, ∀ u v, G.Adj u v → H.Adj (e u) (e v)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n →\n    ∀ f : SimpleGraph (Fin n) → SimpleGraph (Fin n),\n      (∀ G H, spansInside G H ↔ spansInside (f G) (f H)) →\n      (∀ H : SimpleGraph (Fin n), ∃ G, Nonempty ((f G).Iso H)) →\n      ∀ G, Nonempty ((f G).Iso G)\n",
+    "state": "preparing",
+    "target_digest": "ade8752cf793fa3f7aae80bf3ae171c824afa817a89e01216e5d48c814458933"
+  },
+  "target_id": "proposition"
+}

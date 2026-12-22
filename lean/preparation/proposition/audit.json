@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four vertices are excluded, matching the explicit lower bound and the comment's small exception.",
+      "clause": "order",
+      "conclusion": "For each admitted number of vertices the target asks that all order automorphisms fix every class.",
+      "definitions": "The finite vertex type has exactly the chosen number of vertices.",
+      "dependencies": "Canonical orbit enumeration and refinement of cover relations distinguish all thirty-four classes on five vertices.",
+      "hypotheses": "The lower bound five is preserved from the opening sentence.",
+      "nonvacuity": "Five vertices are the first admitted case. The empty graph and complete graph are both elements.",
+      "quantifiers": "Every natural number of vertices at least five is covered by the main quantifier.",
+      "scope_and_credit": "Wade Hann-Caruthers specifies the range in the first paragraph of the fixed question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph embeds into every graph of the same order. A nonempty graph cannot embed into the empty graph.",
+      "clause": "subgraph",
+      "conclusion": "The relation permits adding edges to reach the second graph up to vertex relabeling.",
+      "definitions": "The source's order requires an adjacency-preserving map on equal size vertex sets.",
+      "dependencies": "The external definition with an injective graph homomorphism is equivalent by finite cardinality.",
+      "hypotheses": "Only edges of the first graph must map to edges in the second.",
+      "nonvacuity": "The identity vertex permutation establishes the order relation from each graph to itself.",
+      "quantifiers": "For each ordered graph pair the definition asks for some vertex bijection.",
+      "scope_and_credit": "This captures the original comparison by subgraph rather than induced subgraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Relabeled representatives may have different labels but must give isomorphic image graphs.",
+      "clause": "poset",
+      "conclusion": "The reflected comparisons imply injectivity on isomorphism classes after descending the map.",
+      "definitions": "Under this finite fixed-order relation, comparison in both directions amounts to graph isomorphism.",
+      "dependencies": "A forward embedding gives an edge injection. Mutual embeddings imply equal edge counts, so one bijection maps all edges onto the target edges.",
+      "hypotheses": "The representative map is assumed to satisfy the equivalence of all pairwise comparisons.",
+      "nonvacuity": "The identity on labeled graphs preserves and reflects every comparison.",
+      "quantifiers": "For every pair of labeled graphs the relation is both preserved and reflected.",
+      "scope_and_credit": "The labeled representative map encodes an order automorphism of the source's unlabeled poset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum and maximum graph classes are within the surjectivity quantifier.",
+      "clause": "onto",
+      "conclusion": "Each class has a preimage and therefore the induced map of the poset is onto.",
+      "definitions": "Surjectivity concerns classes, as witnessed by a graph isomorphism.",
+      "dependencies": "An order automorphism of the quotient lifts by choosing a representative of each image class.",
+      "hypotheses": "There is no extra requirement that every labeling of the same graph occur as an image.",
+      "nonvacuity": "The identity map witnesses this hypothesis and the relation equivalence simultaneously.",
+      "quantifiers": "For every target graph some input graph must have an isomorphic image.",
+      "scope_and_credit": "Using equivalence classes preserves the meaning of automorphism in the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion allows the representative map to choose new labels for the same class.",
+      "clause": "fixed",
+      "conclusion": "Each image is isomorphic to its input graph, so the induced automorphism acts as the identity.",
+      "definitions": "Being fixed is equality of graph isomorphism classes.",
+      "dependencies": "The isomorphism witness is the correct comparison for the quotient. It requires both adjacency directions.",
+      "hypotheses": "The two order hypotheses and the original lower bound on the graph order are retained.",
+      "nonvacuity": "For the identity map the conclusion is witnessed by the identity graph isomorphism.",
+      "quantifiers": "The conclusion applies to every graph after fixing an admitted vertex count and order automorphism.",
+      "scope_and_credit": "The conclusion expresses the absence of nontrivial automorphisms in the displayed question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbf04fade6819d2556ee3b207b3bee471c38805c8c0f0d1f86ee277bdd9a5f2c",
+  "repository": "lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs",
+  "reviewer_operation": "site-review-WRAX-aJKA2j-SqC-EN7Vf9RCveSN4NCtmkRdrokg1_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The proposition formalizes the displayed question over all finite simple graphs of each order at least five. The representative map preserves and reflects the comparison and hits every graph isomorphism class, giving precisely an automorphism of the quotient. The conclusion fixes each class. The remarks about reconstruction are a separate conditional route, with no added premise in the main target.",
+  "source_digest": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8",
+  "target_id": "proposition"
+}
