@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ade8752cf793fa3f7aae80bf3ae171c824afa817a89e01216e5d48c814458933",
+      "source": {
+        "revision": "99d2c113a74ecbafe923f62a494da41939fbfb51",
+        "path": "README.md",
+        "sha256": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8",
+        "authors": [
+          "Wade Hann-Caruthers"
+        ],
+        "locator": "MathOverflow question 153208, first revision, opening paragraph and displayed question",
+        "prior_credit": "Wade Hann-Caruthers asked this on MathOverflow in December 2013."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 5$, must every order automorphism of $\\mathcal P_n$ fix every graph isomorphism class?",
+          "title": "Is the subgraph poset on graphs of a fixed order rigid?",
+          "value": "The question asks whether subgraph comparisons alone distinguish every unlabeled graph of a given order. The author also asks for an approach independent of set edge reconstruction."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 5$，$\\mathcal P_n$ 的每个序自同构是否都固定所有图的同构类？",
+          "title": "固定顶点数的图按子图关系排序后，是否只有恒等自同构？",
+          "value": "只看哪些图可以通过删边得到，能否区分同一顶点数的所有无标号图？作者还希望找到不依赖集合版删边重构的方法。"
+        }
+      }
+    }
+  }
 }
