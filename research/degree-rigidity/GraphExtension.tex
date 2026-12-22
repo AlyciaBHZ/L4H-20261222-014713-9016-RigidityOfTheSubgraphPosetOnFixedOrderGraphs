@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Degree sequences in the unlabelled spanning subgraph order}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+Let $\mathcal P_n$ be the order of isomorphism classes of simple
+undirected graphs on $n$ vertices under inclusion up to relabelling,
+as in Hann-Caruthers's question \cite{mo}. We suppress isolated vertices
+in names of small subgraphs. An order automorphism $A$ preserves the
+number of edges, which is the rank, and preserves the \emph{set} of
+lower covers of each class, which consists of its one-edge deletions
+up to isomorphism. No multiplicities of deletions are assumed.
+
+\begin{theorem}\label{degrees}
+For every $n\ge5$, every order automorphism of $\mathcal P_n$
+preserves the entire degree sequence of every class.
+\end{theorem}
+
+\section{Small ranks and stars}
+The two graphs of rank two are $P_3$ and $2K_2$. The former has four
+upper covers, namely $K_3,K_{1,3},P_4,P_3+K_2$, with $+$ denoting
+disjoint union. The latter has $P_4,P_3+K_2$ and also $3K_2$ if $n\ge6$.
+Thus both classes are fixed. In rank three $K_3$ and $K_{1,3}$ have
+only $P_3$ below them in rank two, $3K_2$ when present has only $2K_2$,
+and $P_4,P_3+K_2$ have both. To separate the pairs, here are the
+upper covers, omitting graphs requiring more than $n$ vertices.
+Write $U$ for a triangle with one pendant edge and $B$ for the tree
+obtained by subdividing one edge of $K_{1,3}$ once.
+\[
+\begin{array}{c|l}
+K_3 & U,\ K_3+K_2\\
+K_{1,3} & U,\ K_{1,4},\ B,\ K_{1,3}+K_2\\
+P_4 & C_4,\ U,\ B,\ P_5,\ P_4+K_2\\
+P_3+K_2 & K_3+K_2,\ B,\ P_5,\ K_{1,3}+K_2,\ P_4+K_2,\ 2P_3,\ P_3+2K_2
+\end{array}
+\]
+Indeed a new edge is internal to an existing component, joins two
+components, attaches one new vertex, or uses two new vertices.
+For each pair the counts differ already at $n=5$ and continue to
+differ for every $n\ge6$. This fixes every class of rank at most three.
+
+At rank $k\ge4$, a graph avoiding $2K_2$ consists of pairwise
+incident edges, hence is a star. Two incident edges determine a
+common vertex, and any edge missing that vertex must complete a
+triangle, which admits no fourth edge meeting all three. Thus all
+stars are fixed. Consequently the maximum degree $\Delta$ is preserved.
+
+\section{Recovering the degree sequence}
+\begin{proof}[Proof of Theorem~\ref{degrees}]
+Fix $n$ and induct on the edge count $m$, the case $m\le3$ having
+been established. Write $H=A(G)$, using arbitrary representatives.
+For $1\le i<n$ let $c_i(G)$ count vertices of degree at least $i$.
+The vector $c(G)$ determines the degree sequence, including the number
+of isolates. Let $e_i$ denote a coordinate unit vector and put
+\[
+ D(G)=\{e_{\deg_G u}+e_{\deg_G v}:uv\in E(G)\}.
+\]
+Removing $uv$ subtracts precisely the indicated vector from $c(G)$.
+By the induction hypothesis on the lower covers,
+\[
+ D(H)=D(G)-c(G)+c(H).
+\]
+
+Suppose $w=c(G)-c(H)\ne0$. Its positive and negative parts have the
+same total mass since $\sum_i c_i(G)=2m=\sum_i c_i(H)$. The positive
+part is bounded coordinatewise by every member of $D(G)$, the negative
+part in absolute value by every member of $D(H)$. Each mass is thus
+at most two. If the mass were two, each $D$ would be a singleton,
+and the two singletons would have disjoint coordinate supports. But
+each contains the common maximum degree $\Delta$ in its support, by
+an edge incident with a maximum-degree vertex. This is impossible.
+
+Hence $w=e_a-e_b$ with $a\ne b$, where we may exchange $G,H$ (and
+replace $A$ by $A^{-1}$) to make $a>b$. Every edge of $G$ meets a
+vertex of degree $a$ and every edge of $H$ meets one of degree $b$.
+In particular $\Delta\ge a>b$. In $H$ each of the $\Delta$ neighbors
+of a maximum-degree vertex has degree $b$, and no two vertices of
+degree greater than $b$ are adjacent. The vector $e_\Delta+e_b$
+in $D(H)$ gives $e_\Delta+e_a$ in $D(G)$.
+
+We claim $m>2b+1$. When $b=1$ this follows from $m\ge4$.
+The sum of degrees at that vertex and its $\Delta$ neighbors gives
+\[
+ 2m\ge\Delta(b+1)\ge(b+1)^2>2(2b+1)
+ \quad\text{if } b\ge3.
+\]
+For $b=2$ the only possibility with $m\le2b+1$ is $m=5,\ \Delta=a=3$.
+Then $H$ has positive degrees $3,2,2,2,1$. The leaf must attach to
+a degree-two vertex, and the three neighbors of the degree-three
+vertex are precisely those of degree two. Consequently $H$ is a
+triangle with a two-edge path attached at one vertex. The identity
+$c(G)=c(H)+e_3-e_2$ gives positive degrees $3,3,2,1,1$ in $G$.
+Every edge meets a degree-three vertex, so the two degree-three
+vertices are adjacent, their common degree-two neighbor completes
+a triangle, and one leaf attaches to each of them. Now $H$ contains
+$K_3+K_2$ and $G$ does not. This four-edge class is fixed by the
+induction hypothesis on degrees together with containment of the
+fixed triangle. Its positive degrees are $2,2,2,1,1$, so the triangle
+uses all available degrees at its vertices. This excludes the exception.
+
+With $m>2b+1$, take the edge of $G$ whose endpoint degrees are
+$\Delta,a$ and choose $b$ further incident edges at each end.
+Their union with the edge is a subgraph $J$ with exactly $2b+1$
+edges and two vertices of degree $b+1$. By induction $A(J)$ has
+two vertices of degree $b+1$. In any graph with $2b+1$ edges two
+such vertices must be adjacent, since otherwise their incident edges
+alone number $2b+2$. Thus $A(J)\le H$ would force an edge of $H$
+whose two endpoints have degree greater than $b$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{five}
+The order $\mathcal P_5$ is rigid.
+\end{corollary}
+\begin{proof}
+For four edges on five vertices a connected graph is a tree,
+hence $K_{1,4},B$ or $P_5$, with distinct degree sequences. A
+disconnected graph is $C_4,U$ or $K_3+K_2$. Their sequences are
+distinct, and the only overlap with the trees is $P_5$ versus
+$K_3+K_2$, distinguished by a triangle. For five edges a disconnected
+graph is $K_4$ minus an edge with an isolate. A connected graph has
+one cycle. It is $C_5$, a square with one leaf, or a triangle with
+either a path of length two, two leaves at one vertex, or two leaves
+at different vertices. Only the square with one leaf and the triangle
+with a two-edge path have the same degree sequence, and the presence
+of a triangle distinguishes them. Hence every automorphism fixes ranks
+zero through five. Conjugation by graph complementation gives another
+order automorphism, so every higher rank is fixed as well.
+\end{proof}
+\section{Constraints on possible moved classes}
+Write $\Delta(G)$ and $\delta(G)$ for the maximum and minimum
+degrees. In a nontrivial automorphism choose a moved class $G$
+maximizing the spread $\Delta(G)-\delta(G)$. A regular graph has
+spread zero, and if $G$ were regular then adding one edge to it
+would yield a fixed graph of positive spread with only one deletion
+restoring regularity. Such an addition is possible since the complete
+graph is fixed. Thus the chosen graph is nonregular.
+
+\begin{theorem}\label{extreme}
+Let $H=A(G)$ for such a maximal-spread class. Put
+$\Delta=\Delta(G)$, $\delta=\delta(G)$, and let $r,s$ be the numbers
+of vertices of degrees $\Delta,\delta$, respectively.
+The vertices of degree $\Delta$ form a clique and those of degree
+$\delta$ form an independent set, in both $G$ and $H$. For each
+vertex $v$ of degree $\Delta$ let $B_v$ consist of its nonneighbors
+other than $v$, excluding the minimum-degree vertex if unique.
+Then
+\[
+ |B_v|\le
+ \sum_{\deg_H w=\Delta} |\operatorname{Iso}(G-v,H-w)|
+ \le r|\operatorname{Aut}(G-v)|.
+\]
+Here $G-v$ means deletion of the vertex. Moreover for each $u\in B_v$
+some neighbor $z$ of $v$ satisfies $\deg_G z=\deg_G u+1$.
+In particular
+\[
+ n-1-\Delta-\mathbf 1_{\{s=1\}}\le r|\operatorname{Aut}(G-v)|.
+\]
+Dually, at each vertex $v$ of degree $\delta$,
+\[
+ \delta-\mathbf 1_{\{r=1\}}\le s|\operatorname{Aut}(G-v)|,
+\]
+and for each neighbor $u$ except the maximum-degree vertex if unique,
+some nonneighbor $z\ne v$ has $\deg_G z=\deg_G u-1$.
+\end{theorem}
+\begin{proof}
+If two maximum-degree vertices are nonadjacent then inserting their
+edge raises the maximum, preserves the minimum and produces a fixed
+graph. Its two vertices of degree $\Delta+1$ must both lose an edge
+to recover the old degree sequence, forcing deletion of the inserted
+edge. This would give $H=G$ as classes. The assertion at the minimum
+follows by conjugating $A$ by complementation, which preserves spread.
+The same reasoning applies to $H$.
+
+For $u\in B_v$ the graph $J=G+vu$ has strictly larger spread so is
+fixed. Its only vertex of degree $\Delta+1$ is $v$, by the clique
+assertion. Since $H$ is a lower cover of $J$ with the original degree
+sequence, it has a representative $J-vz$ for some $z\ne u$. Comparing
+the two deletions at $v$ shows $\deg_G z=\deg_G u+1$. Fix an isomorphism
+from this representative to $H$ and let $w$ be the image of $v$.
+Restricting the isomorphism gives a map $\phi:G-v\to H-w$.
+The pair $(w,\phi)$ determines $u$, since
+\[
+ \phi^{-1}(N_H(w))\setminus N_G(v)=\{u\}.
+\]
+Counting these pairs gives the first bound, and each nonempty
+isomorphism set is a torsor for $\operatorname{Aut}(G-v)$ by
+precomposition. Apply complementation for the other bounds.
+\end{proof}
+
+If one maximizes the maximum degree alone among moved classes, the
+same proof at the upper end applies to every nonneighbor, including
+a unique minimum-degree one. In this version any two nonadjacent
+maximum-degree vertices are likewise impossible.
+
+\begin{lemma}\label{prefix}
+Let $S$ consist of $k$ vertices of largest degree in any graph $G$,
+with ties broken arbitrarily. Let $J$ be obtained by inserting some
+edges internal to $S$. Every subgraph $H\subseteq J$ of the same
+degree sequence as $G$ is obtained by deleting edges only within $S$.
+If $J$ is fixed and all such $H$ are isomorphic, then $G$ is fixed.
+\end{lemma}
+\begin{proof}
+Writing $q=|E(J)|-|E(G)|$, the degree sum on $S$ in $J$ exceeds
+the sum of the $k$ largest entries of the original degree sequence by
+$2q$. This excess has to be removed using $q$ deletions, each of
+which must therefore lower the sum by two. For a fixed $J$,
+Theorem~\ref{degrees} and $A(G)\le J$ give the last assertion.
+\end{proof}
+
+\section{Some fixed families}
+
+\begin{theorem}\label{tworeg}
+Every graph of maximum degree at most two is fixed, as is every
+graph of minimum degree at least $n-3$.
+\end{theorem}
+\begin{proof}
+For the first assertion, induct on the edge count. Apart from isolates
+the components are cycles and paths. The number $p$ of path components
+is half the number of vertices of degree one and hence invariant.
+If $p=0$ and there is an edge, delete an edge on a cycle. The result
+is fixed by induction and has exactly two vertices of degree one.
+Their joining edge is forced to restore the degree sequence. If a
+single-edge component exists, delete it. The result is fixed, and
+any restoration must join two isolates, unique up to isomorphism.
+The existence of a single-edge component is itself invariant, since
+an edge with both ends of degree one is detected by the difference
+$2e_1$ of degree threshold vectors.
+
+It remains to consider $p>0$ with all paths of length at least two.
+Take the set of lower covers with degree threshold difference
+$e_1+e_2$. Precisely these deletions shorten one path by one edge.
+Thus their cycle lengths, with multiplicities, recover all cycles.
+For the paths let $\lambda$ be the multiset of the $p$ original
+lengths. The possible resulting multiplicity vectors are
+\[
+ \lambda-e_j+e_{j-1}\qquad (j\text{ present in }\lambda),
+\]
+where $\lambda$ is now written as a vector of counts. These vectors
+are distinct for distinct $j$. If only one occurs, all path lengths
+are equal and are determined by their sum and $p$. Otherwise the
+original list of lengths in decreasing order is the coordinatewise
+maximum of the resulting lists in decreasing order. Indeed shortening
+a path of length $j$ decreases only the last coordinate of its block
+of equal lengths, and different $j$ change different coordinates.
+All lower covers in question are fixed by induction. This reconstructs
+the graph. Complementation gives the second assertion.
+\end{proof}
+
+We record a separate recursion across orders. The classes having at
+least one isolate form a copy of $\mathcal P_{n-1}$, since adjoining
+an isolate preserves and reflects containment. For reflection one may
+relocate an isolated vertex of the smaller graph to the added isolate
+in the host. This subposet is invariant by Theorem~\ref{degrees}.
+The analogous claim for a universal vertex follows by complementation.
+
+\begin{lemma}\label{delete}
+Let $v$ have minimum or maximum degree in $G$ and suppose $G-v$ is
+fixed by every automorphism of $\mathcal P_{n-1}$. Put $R=G-v$.
+If, in each degree class of $R$, all subsets of the size occurring
+in $N_G(v)$ can be sent to one another \emph{simultaneously} by
+$\operatorname{Aut}(R)$, then $G$ is fixed. In particular the condition
+holds if $N_G(v)$ is a union of degree classes in $R$.
+\end{lemma}
+\begin{proof}
+If $v$ has minimum degree, deleting its incident edges gives a fixed
+lower graph isomorphic to $R$ plus an isolate. If the minimum is
+positive, every appearance of this lower graph in $A(G)$ uses all
+deleted edges at one vertex, since producing an isolate requires at
+least the minimum degree many deletions. For minimum zero the claim
+is immediate. For maximum degree use the same argument on complements,
+where the complement of $R$ is likewise fixed. Hence $A(G)$ is
+obtained by adjoining one vertex of degree $d=\deg_G v$ to $R$.
+For every $0\le j\le n-2$ the number of its neighbors of degree $j$
+in $R$ is forced to be
+\[
+ c_{j+1}(G)-c_{j+1}(R)-\mathbf1_{\{d\ge j+1\}},
+\]
+using zero counts beyond the degree range of $R$. Apply the stated
+transitivity condition to the resulting choice of neighbors.
+\end{proof}
+
+\begin{corollary}\label{extremalcards}
+If $\mathcal P_{n-1}$ is rigid, the two sets of maximal and minimal
+members of the vertex-deleted deck, with respect to spanning subgraph
+containment on $n-1$ vertices, are invariant. In particular the sets
+of cards deleting minimum-degree and maximum-degree vertices are
+invariant. Repeated cards need not be counted.
+\end{corollary}
+\begin{proof}
+For each $(n-1)$-vertex graph $F$, adjoining an isolate gives a
+fixed graph. This graph lies below $G$ exactly when $F$ lies below
+some $G-v$. Thus we recover the lower ideal generated by the cards,
+and hence all maximal elements. Adjoining a universal vertex instead
+recovers the upper ideal and all minimal elements. The cards with most
+edges delete a minimum-degree vertex, and those with fewest edges
+delete a maximum-degree vertex.
+\end{proof}
+
+The two extreme degree sets alone can lose information. Take a
+six-cycle, adjoin a vertex $v$ joined to all cycle vertices except
+$y$, and add a leaf $u$ adjacent only to a cycle vertex $x\ne y$.
+The degree sequence is independent of the distance between $x$ and
+$y$ on the cycle. The unique minimum and maximum occur at $u$ and
+$v$, respectively. Each of their single deletions has isomorphism
+type independent of that distance, whereas in the intact graph both
+$x$ and $y$ are identifiable from $u$ and $v$ and the cycle distance
+is recovered after removing $u,v$. Thus further information is needed
+to prove rigidity at arbitrary order.
+
+\section{Local finite verification}
+The accompanying C++17 program \texttt{GraphExtension.cpp} checks
+rigidity for $6\le n\le9$ using Corollary~\ref{five} as its base.
+This is a reproducible finite check, separate from the general results.
+Earlier finite work is recorded in \cite{prior}.
+
+Suppose rigidity holds at order $n-1$. At order $n$ induct on the
+number of edges, with the empty graph fixed. For any $G$ choose
+a minimum-degree vertex and let $R$ be the graph remaining after
+deleting it. By Corollary~\ref{extremalcards}, $A(G)$ has the same
+choice of card $R$ up to isomorphism. Hence it suffices, separately
+for each $R$, to distinguish the classes obtained by attaching a
+new minimum-degree vertex with all possible neighborhoods in $R$.
+Each of the following tests is invariant under $A$.
+\begin{enumerate}
+\item Compare degree sequences, and for each of the minimum and maximum
+degrees compare the set of degree sequences after deleting a vertex
+of that degree.
+\item Compare the corresponding sets of isomorphism classes of those
+vertex deletions.
+\item Compare the sets of isomorphism classes of one-edge deletions.
+This last test is justified by the inner induction on edges.
+\end{enumerate}
+The comparisons use exact integers and sets without multiplicity.
+Repeatedly adjoining a minimum-degree vertex starting with order zero
+generates every required $R$ by induction. In particular no catalogue
+of graphs of order nine is needed.
+
+For canonical labelling, encode the edge $ij$ for $0\le i<j$ by bit
+$j(j-1)/2+i$. Order vertices successively by choosing a least key
+formed from degree, counts of neighbors of each degree and the
+ordered adjacency bits to already chosen vertices. Each key is
+invariant given the ordered prefix. Branch on all ties, except one
+may omit a branch when the corresponding vertex can be interchanged
+with a retained vertex by a transposition preserving the graph.
+This transposition fixes the prefix and identifies the two sets of
+possible completions. The least final code is therefore invariant
+under relabelling, and equal codes exhibit isomorphism.
+The program uses four bits per degree count (at most nine vertices)
+and unsigned 64-bit codes for graphs with at most 36 edge positions.
+
+The observed counts are as follows. $R$ counts the distinct input
+cards, $M$ the eligible neighborhoods before removing isomorphic
+duplicates, and $B_1,B_2$ the numbers of groups still containing
+multiple classes after tests one and two, respectively. Groups are
+counted separately within each input card. $L$ counts the candidates
+requiring the last test.
+\[
+\begin{array}{r|rrrrr}
+ n&R&M&B_1&B_2&L\\ \hline
+ 6&34&348&1&0&0\\
+ 7&156&2690&74&2&4\\
+ 8&1044&29755&1888&78&160\\
+ 9&12346&605107&64204&1634&3314
+\end{array}
+\]
+No two distinct classes in any group survived all three tests.
+Thus the double induction proves rigidity through order nine subject
+to the stated computation. To reproduce, compile with a C++17 compiler
+supporting the integer population-count and trailing-zero builtins,
+for example with
+\begin{verbatim}
+c++ -O3 -std=c++17 GraphExtension.cpp -o check
+./check
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{mo}
+W. Hann-Caruthers, \emph{Is the Poset of Graphs Automorphism-free?},
+MathOverflow, question 153208 (2013).
+\url{https://mathoverflow.net/questions/153208}.
+\bibitem{prior}
+Earlier finite-order work by chronoai-shining and chronoai-kai,
+\url{https://github.com/lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs/issues/2}
+and
+\url{https://github.com/lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs/pull/3}.
+\end{thebibliography}
+\end{document}
