@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Fixed classes in the spanning subgraph order\\
+by transporting edge flips}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For some absolute $c>0$ and all sufficiently large $n$, at most
+$2^{-cn^2}$ of the unlabelled simple graphs of order $n$ can be moved
+by any order automorphism. The bound is simultaneous over the whole
+automorphism group. A moved graph must have a permutation moving
+a positive fraction of the vertices while changing very few edge bits.
+The proof uses local squares in the quotient of a cube followed by
+sparse, selectively forbidden random edge flips.
+\end{abstract}
+
+\section{Statement}
+Write $E=\binom{[n]}2$, $N=|E|$, $Q=2^E$. For $X\in Q$ let $[X]$
+denote its orbit under the vertex group $\Gamma=S_n$, acting on pairs.
+The order on the orbits is inclusion up to relabelling. This is the
+order in W. Hann-Caruthers's question \cite{mo}. Mutual containment
+gives the same orbit by equality of cardinalities. Thus the two
+map assumptions in the Lean4Human target \cite{target} induce a
+bijective order isomorphism on orbits.
+
+Use $d(X,Y)=|X\triangle Y|$, and let $s(g)$ count vertices moved by $g$.
+Throughout, $a=10^{-4}$ and $b=2\cdot10^{-3}$.
+\begin{theorem}
+For all sufficiently large $n$, every class $[G]$ satisfying
+\[
+  d(G,gG)> (a/100)n^2
+  \qquad\text{whenever }s(g)\ge an
+\]
+is fixed by every order automorphism. The fraction of classes failing
+this hypothesis is at most $2^{-cn^2}$ for an absolute $c>0$, both
+with uniform labelled and with uniform unlabelled sampling.
+\end{theorem}
+In particular this criterion allows arbitrary exact symmetries on a
+small set of vertices. It leaves highly symmetric classes untreated.
+We do not resolve the universal question.
+
+\section{Transport along paths}
+The undirected graph of covers is the edge flip cube modulo $\Gamma$.
+Indeed any inclusion with gap larger than one has an intermediate
+graph, and inclusion with gap one gives a cover. Its distance is
+\[
+  \bar d([X],[Y])=\min_{g\in\Gamma}d(X,gY).
+\]
+Project a shortest labelled path for one inequality. In the other
+direction lift one step at a time by relabelling the starting graph
+of that step to the current representative.
+An order automorphism preserves this distance and the number of edges,
+which is distance to the least element.
+
+Call $X$ good if the orbit projection is injective on the closed
+radius two ball at $X$ in $Q$. It suffices that $d(X,gX)>4$ for
+every nonidentity $g$, by the triangle inequality. Goodness is
+intrinsic to $[X]$, since that ball maps onto the quotient ball,
+which has full size $1+N+\binom N2$ exactly in this case.
+
+\begin{lemma}
+Suppose $n\ge5$ and there are single edge flip paths through good
+graphs from $X$ to $tX$ for all adjacent vertex transpositions $t$,
+including the endpoints. Then every order automorphism fixes $[X]$.
+\end{lemma}
+\begin{proof}
+Choose an order automorphism $A$ and an image representative $Y$.
+Neighbors at the two centers identify a unique permutation $\sigma$
+of the edge coordinates, with
+\[
+  A[X\triangle\{e\}]=[Y\triangle\{\sigma(e)\}].
+\]
+Since edge counts are preserved, $e\in X$ exactly when $\sigma(e)\in Y$.
+Thus $Y=\sigma X$. The rule also holds on double flips.
+In fact the image of the double flip on $e,f$ is a common neighbor
+of the two corresponding single flips at distance two from $[Y]$.
+Lifting from either single flip gives representatives in the same
+radius two ball. They agree by injectivity, and the only other
+common neighbor in the cube besides $Y$ flips both coordinates.
+It follows that on moving the center across any path edge, using
+the indicated image neighbor as new center, the same $\sigma$ works
+on every single flip. This argument only uses the squares just checked.
+
+At $tX$ the image representative is $\sigma tX=hY$ for some $h\in\Gamma$.
+Comparing the images of the flips $te$ there with the flips $e$ at $X$,
+injectivity at $hY$ gives $\sigma t e=h\sigma e$ for all $e$.
+Thus $\sigma$ normalizes the induced vertex group, since the adjacent
+transpositions generate it and it is finite. Its two orbits on
+unordered pairs of distinct coordinates are incidence and disjointness.
+A permutation interchanging them would send the $n-1$ edges through
+a vertex to pairwise disjoint edges, impossible. A pairwise incident
+family of more than three edges has a common vertex, since any edge
+avoiding the intersection of two given edges must complete their triangle
+and no fourth edge then meets all three. Hence $\sigma$ permutes the
+full stars. Intersecting stars recovers its action on each edge from
+the resulting permutation of vertices. In particular $[Y]=[X]$.
+\end{proof}
+
+\section{Random probes}
+Fix any graph $G$. Allow a set of forbidden edge positions with
+at most $n/10$ incident at each vertex. Independently flip each
+allowed bit with probability $p=1000\log(n)/n$, using natural logarithms
+and $n$ sufficiently large that $p<1/2$. Denote the set of flips by $B$
+and put $X=G\triangle B$.
+
+\begin{lemma}
+Uniformly over $G$ and the forbidden positions, the preceding path
+criterion holds for $X$ with probability tending to one.
+\end{lemma}
+\begin{proof}
+For $t=(u,v)$ successively exchange the two coordinates $uw,vw$
+for each $w$ outside that pair. Each completed exchange leaves the
+random bits independent. At a third vertex the forbidden count is
+unchanged, and at either endpoint it is at most $n/5$.
+Consider any such stage $Z$, including the initial graph.
+For $g$ moving $s\ge2$ vertices at least
+\[
+ s(n-s)+\binom{s}{2}-s/2=s(n-1-s/2)
+\]
+edge positions move, since among pairs of moved vertices only
+two-cycles fix a pair. At most $sn/5$ of the moved positions are
+forbidden. Thus at least $sn/4$ comparisons of $Z_e$ with $Z_{ge}$
+have $e$ moved and allowed, for large $n$. Greedily keep comparisons
+on disjoint pairs of coordinates. Each choice removes at most three
+comparisons (itself, its predecessor and its successor). The retained
+comparisons are independent, each disagreeing with probability at least
+$p$ since its first bit is independent and both values have probability
+at least $p$. The mean number of disagreements is at least
+$1000s\log(n)/12$. By the lower tail Chernoff bound the probability of
+at most six is at most $\exp(-1000s\log(n)/96)$ for large $n$.
+Summing over at most $n^s$ permutations for each $s$ and at most
+$n^2$ stages over the paths gives $o(1)$.
+With the remaining probability all stages have displacement greater
+than six under every nonidentity permutation. An exchange of unequal
+bits uses two single flips, and an intermediate graph loses at most
+two in displacement. Equal bits need no step. This proves the lemma.
+\end{proof}
+
+\section{Separating the distance profiles}
+Assume the theorem's displacement hypothesis on $G$. Suppose an order
+automorphism takes $[G]$ to a different class $[H]$. Label $H$ to
+minimize $m=d(G,H)>0$. Put $D_g=G\triangle gH$ and $d_g=|D_g|$.
+We will choose forbidden positions so that with high probability
+\[
+                2|B\cap D_g|<d_g\qquad(g\in\Gamma).
+\]
+Indeed this makes $\bar d([X],[G])\le |B|<\bar d([X],[H])$,
+contradicting the existence of a simultaneous fixed probe $[X]$
+from the two lemmas. For any set of $d>0$ positions, the probability
+of hitting at least half is at most $2^dp^{d/2}=(4p)^{d/2}$, regardless
+of which positions are forbidden.
+
+For $d_g\ge 6n$ the union bound is at most $n!(4p)^{3n}=o(1)$.
+For $bn\le d_g<6n$, we have $d(G,gG)\le d_g+m\le 2d_g<12n$,
+so $s(g)<an$ for sufficiently large $n$. There are at most $n^{an+1}$
+such permutations, by summing $n^s$ up to the largest possible support.
+Their total failure probability is at most $n^{an+1}(4p)^{bn/2}=o(1)$
+since $a<b/2$.
+
+If $m\ge bn$, forbid nothing. Otherwise let $T$ be the union of
+the supports of all $g$ with $d_g<bn$. We claim $|T|<2an$.
+If the threshold is reached, select at most $\lceil 2an\rceil$
+such permutations whose supports together cover at least $2an$
+vertices, always adding a previously uncovered vertex. Apply them in
+order, independently skipping each with probability one half. For
+each covered vertex, condition on all decisions except that for the
+first permutation moving it. The two possible images are distinct,
+since earlier factors fix the vertex and the subsequent product is
+injective. Some subproduct therefore moves at least $an$ vertices by
+expectation. Its displacement on $G$ is at most
+$2bn\lceil2an\rceil<(a/100)n^2$, by the triangle inequality and the
+isometric action. This contradicts the hypothesis.
+
+Forbid all pairs within $T$ and all positions of $G\triangle H$.
+For each ordered pair $v,w\in T$ (allow equality), set
+\[
+ R_{vw}=\{z\notin T:G_{vz}\ne H_{wz}\}.
+\]
+When $|R_{vw}|<12$, also forbid $vz$ for each $z\in R_{vw}$.
+Inside $T$ the forbidden degree is at most $12|T|+m$, and outside
+at most $|T|+m$, both below $n/10$.
+With failure probability at most $n^2(4p)^6=o(1)$, every remaining
+row difference of size at least twelve has fewer than half its
+positions flipped in row $v$. For $d_g<bn$, the discrepancy inside
+$T$ is entirely forbidden and outside $T$ it is contained in
+$G\triangle H$. The cross discrepancies split disjointly into
+the rows $R_{v,g^{-1}v}$, each nonempty row hit in strictly fewer than
+half its positions. Since $d_g>0$, this proves the simultaneous strict
+bound. The forbidden positions are chosen before sampling.
+This proves the fixed class assertion.
+
+\section{Counting exceptions}
+For a uniform labelled graph and a fixed permutation with $s\ge an$,
+the same disjoint comparison argument, now with every position allowed,
+gives at least $sn/8$ independent fair disagreement bits for large $n$.
+Their mean is at least $an^2/16$. The probability of displacement at
+most $(a/100)n^2$ is at most $\exp(-an^2/128)$ by Chernoff.
+Multiply by $n!$ for all permutations. The number of unlabelled
+classes is at least $2^N/n!$, and every exceptional class has at least
+one exceptional labelling. Thus the unlabelled fraction is at most
+\[
+ (n!)^2\exp(-an^2/128)\le 2^{-an^2/256}
+\]
+for all sufficiently large $n$, since $\log(n!)=o(n^2)$.
+This proves the theorem, for example with $c=a/256$.
+
+The same method applies to sparse graphs with a different quantitative
+hypothesis. In the proof it suffices that permutations moving at least
+$an$ vertices have displacement greater than $12n$ and that the union
+of supports of permutations with displacement below $2bn$ has fewer
+than $2an$ vertices. The first condition handles the middle range,
+and the second bounds $T$ directly.
+
+For automorphisms of the undirected cover graph, only the two extremal
+classes have degree one. Composing with complementation if necessary
+fixes the empty graph. Distances from it orient every cover, reducing
+to the order case. Thus the action on all classes satisfying the
+hypothesis is simultaneously identity or simultaneously complementation.
+
+\section{Scope and sources}
+The argument uses local injectivity and requires no counts of repeated
+edge-deleted cards. For example, the empty graph has a single
+neighbor class and its many labelled flips coincide in the quotient.
+A proof that the fixed probes distinguish every remaining pair of
+classes, or a separate treatment of the remaining classes, is still
+needed for the full target. The small-order computations in the
+discussion \cite{prior} address a different range. This note uses no
+enumeration result. It is a written proof of a partial result.
+
+\begin{thebibliography}{9}
+\bibitem{mo} W. Hann-Caruthers, Is the Poset of Graphs Automorphism-free?,
+MathOverflow, question 153208 (2013), \url{https://mathoverflow.net/questions/153208}.
+\bibitem{target} Lean4Human, Rigidity of the subgraph poset on fixed order
+graphs, admitted proposition, \url{https://github.com/lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs/blob/d4f29186e42ca2158ae722d3ba32fabc952b2ff6/lean/targets/proposition/Target.lean}.
+\bibitem{prior} Earlier finite-order work by chronoai-shining and
+chronoai-kai, \url{https://github.com/lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs/issues/2}
+and \url{https://github.com/lean4human/L4H-20261222-014713-9016-RigidityOfTheSubgraphPosetOnFixedOrderGraphs/pull/3}.
+\end{thebibliography}
+\end{document}
