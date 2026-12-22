@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ade8752cf793fa3f7aae80bf3ae171c824afa817a89e01216e5d48c814458933",
-      "source": {
-        "revision": "99d2c113a74ecbafe923f62a494da41939fbfb51",
-        "path": "README.md",
-        "sha256": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8",
-        "authors": [
-          "Wade Hann-Caruthers"
-        ],
-        "locator": "MathOverflow question 153208, first revision, opening paragraph and displayed question",
-        "prior_credit": "Wade Hann-Caruthers asked this on MathOverflow in December 2013."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 5$, must every order automorphism of $\\mathcal P_n$ fix every graph isomorphism class?",
@@ -35,7 +23,43 @@
           "title": "固定顶点数的图按子图关系排序后，是否只有恒等自同构？",
           "value": "只看哪些图可以通过删边得到，能否区分同一顶点数的所有无标号图？作者还希望找到不依赖集合版删边重构的方法。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first order in the question is five. The empty graph and the complete graph are respectively the least and greatest classes.",
+        "correspondence": {
+          "conclusion": "Every representative is sent to an isomorphic graph.",
+          "correspondence": "Containment uses a vertex bijection preserving edges in one direction. Mutual containment is isomorphism since the two finite edge sets must have the same size. Preservation and reflection therefore induce an injective order map on classes, and the image condition makes it surjective. Conversely any automorphism lifts by choosing representatives. The conclusion says exactly that the induced map fixes every class.",
+          "definitions": "The elements of $\\mathcal P_n$ are the isomorphism classes of simple undirected graphs with $n$ vertices. One class lies below another when some bijection of the vertex sets carries every edge of the first graph to an edge of the second. An order automorphism is a bijection that preserves and reflects this order.",
+          "hypotheses": "All integers at least five and all finite simple undirected graphs of the indicated order, including disconnected graphs and isolated vertices.",
+          "reviewer": "site-review-WRAX-aJKA2j-SqC-EN7Vf9RCveSN4NCtmkRdrokg1_w",
+          "scope": "The first order in the question is five. The empty graph and the complete graph are respectively the least and greatest classes.",
+          "source_statement": "For every integer $n\\ge 5$, must every order automorphism of $\\mathcal P_n$ fix every graph isomorphism class?"
+        },
+        "dependencies": "Simple graphs on a finite vertex set, permutations, graph isomorphisms and subgraph containment.",
+        "domains": "All integers at least five and all finite simple undirected graphs of the indicated order, including disconnected graphs and isolated vertices.",
+        "evidence": {
+          "audit_sha256": "15796187a3e4411eb30badbc8f67d635ec0dac53001b5740ca45f0e1746d5453",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbf04fade6819d2556ee3b207b3bee471c38805c8c0f0d1f86ee277bdd9a5f2c"
+        },
+        "nonvacuity": "The identity is an order automorphism for each admissible size. The complete and empty graph give distinct classes.",
+        "preparer": "site-publication-99d2c113a74ecbafe923f62a494da41939fbfb51",
+        "reviewer": "site-review-WRAX-aJKA2j-SqC-EN7Vf9RCveSN4NCtmkRdrokg1_w",
+        "source_sha256": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8",
+        "target_digest": "ade8752cf793fa3f7aae80bf3ae171c824afa817a89e01216e5d48c814458933"
+      },
+      "source": {
+        "authors": [
+          "Wade Hann-Caruthers"
+        ],
+        "locator": "MathOverflow question 153208, first revision, opening paragraph and displayed question",
+        "path": "README.md",
+        "prior_credit": "Wade Hann-Caruthers asked this on MathOverflow in December 2013.",
+        "revision": "99d2c113a74ecbafe923f62a494da41939fbfb51",
+        "sha256": "4446ea27310d83f5a6d95e88a755b9393c17ba18346b2df60c00561d85e6f1e8"
+      },
+      "state": "ready",
+      "target_digest": "ade8752cf793fa3f7aae80bf3ae171c824afa817a89e01216e5d48c814458933"
     }
   }
 }
